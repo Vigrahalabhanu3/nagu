@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .counter-container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .increase {
+      background: #4caf50;
+      color: white;
+    }
+
+    .decrease {
+      background: #f44336;
+      color: white;
+    }
+
+    .reset {
+      background: #2196f3;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="counter-container">
+    <h1 id="count">0</h1>
+    <button class="decrease" onclick="decrease()">Decrease</button>
+    <button class="reset" onclick="reset()">Reset</button>
+    <button class="increase" onclick="increase()">Increase</button>
+  </div>
+
+  <script>
+    let count = 0;
+    const countElement = document.getElementById("count");
+
+    function increase() {
+      count++;
+      countElement.textContent = count;
+    }
+
+    function decrease() {
+      count--;
+      countElement.textContent = count;
+    }
+
+    function reset() {
+      count = 0;
+      countElement.textContent = count;
+    }
+  </script>
+</body>
+</html>
